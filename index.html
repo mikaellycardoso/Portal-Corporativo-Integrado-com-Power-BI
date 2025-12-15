@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Colaboradores</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* Garante que tamanhos respeitem as bordas */
+        }
+        body {
+            
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column; /* Organiza: Barra em cima, Card embaixo */
+            align-items: center; /* Centraliza o Card horizontalmente */
+            min-height: 100vh;
+        }
+        nav {
+            width: 100%; /* Ocupa a largura total */
+            background-color: #2c3e50; /* Azul escuro corporativo */
+            height: 60px; /* Altura fixa da barra */
+            display: flex;
+            justify-content: space-between; /* Logo na esq, Links na dir */
+            align-items: center; /* Centraliza verticalmente dentro da barra */
+            padding: 0 40px; /* Espaçamento nas laterais */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2); /* Sombra embaixo da barra */
+            margin-bottom: 40px; /* Empurra o relatório para baixo */
+        }
+
+        .logo {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .menu-links a {
+            color: #bdc3c7; /* Cinza claro */
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .menu-links a:hover {
+            color: white; /* Fica branco ao passar o mouse */
+        }
+        /* ------------------------------------------- */
+
+        /* 2. O Cartão Branco */
+        .card-diretorio {
+            background-color: white;
+            width: 90%;
+            max-width: 1000px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            /* Pequena margem no fundo para não colar no rodapé se a tela for pequena */
+            margin-bottom: 40px; 
+        }
+
+        h1 { color: #2c3e50; margin-bottom: 5px; }
+
+        .data-hoje {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        iframe {
+            border: none;
+            width: 100%;
+            height: 500px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo"> Portal dos Colaboradores </div>
+        
+        <div class="menu-links">
+            <a href="#">Início</a>
+            <a href="#">Meus Indicadores</a>
+            <a href="#">Sair</a>
+        </div>
+    </nav>
+
+    <div class="card-diretorio">
+        
+        <h1>Diretório de Colaboradores</h1>
+        <span id="data-atual" class="data-hoje">Carregando data...</span>
+
+        <iframe title="Funcionarios" width="600" height="636" src="https://app.powerbi.com/view?r=eyJrIjoiMGJlY2YxZWMtODYyNi00ODYwLTk5YTQtNjQ1M2M0NmIyOWJmIiwidCI6ImM5ZjA1M2QwLTY5NWItNDk0Ni04ZmMxLTk5NTBlMzQ3YjI4OSJ9" frameborder="0" allowFullScreen="true"></iframe>
+
+    </div>
+
+    <script>
+        const hoje = new Date();
+        const opcoes = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('data-atual').innerText = "Atualizado em: " + hoje.toLocaleDateString('pt-BR', opcoes);
+    </script>
+
+</body>
+</html>
